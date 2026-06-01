@@ -1,25 +1,45 @@
 # Roadmap
 
-## Phase 0 — Foundation
+> Implementation milestones. System design: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-- [ ] Choose client stack (`apps/web`, optional `apps/mobile`)
-- [ ] Choose API stack (`services/api`)
-- [ ] Spike `packages/verification` on sample camera vs AI-edited images
+## Milestone 1: Local verifier CLI
 
-## Phase 1 — Verification MVP
+- [ ] Rust verifier executable (`services/verifier-cli`)
+- [ ] Read one image path; parse C2PA manifest
+- [ ] Check for `digitalCapture`
+- [ ] Print structured JSON
+- [ ] Basic accepted/rejected fixture tests
 
-- [ ] EXIF + basic heuristics
-- [ ] C2PA verify (where present)
-- [ ] Upload API rejects failed media with clear errors
+## Milestone 2: Verification library hardening
 
-## Phase 2 — Social MVP
+- [ ] Extract `crates/verifeed_verification` from CLI
+- [ ] Reason enums and policy config ([POLICY.md](POLICY.md))
+- [ ] Improved error handling
+- [ ] Snapshot tests for fixture outputs
 
-- [ ] Auth, profiles, follow graph (minimal)
-- [ ] Feed and single-post view
-- [ ] Verified badge on posts
+## Milestone 3: Backend ingest prototype
 
-## Phase 3 — Hardening
+- [ ] Upload endpoint ([UPLOADS.md](UPLOADS.md))
+- [ ] Staging storage for exact originals
+- [ ] Call verifier before promote
+- [ ] Reject unverified uploads with safe reasons
 
-- [ ] In-app capture option
-- [ ] Monitoring, rate limits, appeal/review queue
+## Milestone 4: Minimal feed
+
+- [ ] Users upload verified photos only
+- [ ] Accepted photos in feed with verification badge
+- [ ] Rejected uploads never public
+
+## Milestone 5: Production trust policy
+
+- [ ] Trust validation and signer allow-list
+- [ ] Reject generative-AI source types across provenance chain
+- [ ] Film-scan source types (`negativeFilm`, `positiveFilm`)
+- [ ] Derivative provenance handling
+
+## Later (not scheduled)
+
+- [ ] Choose and scaffold `apps/web` / `apps/mobile`
+- [ ] In-app camera capture path
+- [ ] Monitoring, appeal/review queue
 - [ ] Privacy: strip GPS from public derivatives

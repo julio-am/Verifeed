@@ -16,37 +16,27 @@ Users upload photos to a shared feed. Before a post is published, Verifeed runs 
 | **AI / synthetic detectors** | Optional scoring layer; not sufficient alone—use with provenance. |
 | **In-app capture (future)** | Strongest guarantee: only accept uploads from app camera with attestation. |
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for a suggested system layout.
+See [docs/README.md](docs/README.md) (index) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for system design.
 
 ## Repository layout
 
 ```
-apps/
-  web/          # Web client (feed, upload UI)
-  mobile/       # Mobile client (optional)
-packages/
-  verification/ # Shared verification library (C2PA, EXIF, rules)
+crates/verifeed_verification/   # C2PA verification library (Rust)
 services/
-  api/          # Backend API (posts, auth, verification pipeline)
-docs/           # Architecture, ADRs, roadmap
+  verifier-cli/                 # Local verification CLI
+  verifier-api/                 # Optional HTTP verifier wrapper
+  api/                          # Product API (auth, posts, uploads)
+apps/
+  web/                          # Web client
+  mobile/                       # Mobile client (optional)
+docs/                           # Architecture, policy, roadmap
 ```
 
-## Getting started (local)
+## Getting started
 
-1. Clone this repo (after you create the GitHub remote—see below).
-2. Pick a stack for `apps/web` and `services/api` (e.g. Next.js + Node, or your preference).
-3. Implement `packages/verification` first; wire it into the upload path in `services/api`.
-
-## Create the GitHub remote
-
-If the repo is not on GitHub yet, from this directory:
-
-```bash
-gh auth login
-gh repo create Verifeed --public --source=. --remote=origin --push
-```
-
-Use `--private` instead of `--public` if you prefer. Repo name on GitHub is case-sensitive; use `Verifeed` as above or adjust to match your account naming.
+1. Read [docs/README.md](docs/README.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+2. Implement the Rust verifier (`crates/verifeed_verification`, `services/verifier-cli`) before the product API and clients.
+3. Follow [docs/UPLOADS.md](docs/UPLOADS.md) when wiring verification into `services/api`.
 
 ## License
 
